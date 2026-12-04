@@ -20,6 +20,7 @@
             app:title="@string/screen_main_title"
             app:titleTextColor="?attr/colorOnPrimary" />
 
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,7 +35,8 @@
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/calendar_prev_month"
-                android:src="@drawable/ic_chevron_left" />
+                android:src="@drawable/ic_chevron_left"
+                app:tint="?attr/colorOnSurface" />
 
             <TextView
                 android:id="@+id/tvMonthLabel"
@@ -42,7 +44,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:textSize="18sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 tools:text="Ноябрь 2026" />
 
@@ -52,7 +55,8 @@
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/calendar_next_month"
-                android:src="@drawable/ic_chevron_right" />
+                android:src="@drawable/ic_chevron_right"
+                app:tint="?attr/colorOnSurface" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnToday"
@@ -84,14 +88,14 @@
             android:layout_height="1dp"
             android:background="@color/divider" />
 
-
+  >
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerCalendar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
             android:paddingHorizontal="4dp"
             android:paddingVertical="4dp"
-            android:nestedScrollingEnabled="false"
             tools:itemCount="35"
             tools:listitem="@layout/item_calendar_day" />
 
@@ -100,13 +104,23 @@
             android:layout_height="1dp"
             android:background="@color/divider" />
 
+
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/searchView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            app:iconifiedByDefault="false"
+            app:queryHint="@string/search_hint" />
+
         <TextView
             android:id="@+id/tvSelectedDate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="16dp"
-            android:paddingVertical="12dp"
-            android:textSize="16sp"
+            android:paddingVertical="8dp"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="15sp"
             android:textStyle="bold"
             tools:text="Задачи на 22 ноября 2026" />
 
@@ -124,11 +138,17 @@
 
             <TextView
                 android:id="@+id/tvEmptyDay"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:drawableTop="@drawable/ic_empty_view"
+                android:drawablePadding="16dp"
+                android:drawableTint="?attr/colorOnSurface"
+                android:alpha="0.7"
                 android:gravity="center"
+                android:padding="32dp"
                 android:text="@string/no_tasks_for_day"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="15sp"
                 android:visibility="gone" />
         </FrameLayout>

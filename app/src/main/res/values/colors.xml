@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="stub_background">#EDE7F6</color>
+
     <color name="status_done_bg">#C8E6C9</color>
     <color name="status_done_text">#1B5E20</color>
     <color name="status_pending_bg">#FFE0B2</color>
     <color name="status_pending_text">#E65100</color>
     <color name="swipe_background">#D32F2F</color>
 
+
     <color name="calendar_accent">#7E57C2</color>
-    <color name="calendar_day_text">#212121</color>
-    <color name="calendar_other_month">#BDBDBD</color>
     <color name="calendar_selected_text">#FFFFFF</color>
+
+
+    <color name="calendar_day_text">#212121</color>
+    <color name="calendar_weekday">#757575</color>
+    <color name="calendar_other_month">#BDBDBD</color>
     <color name="divider">#E0E0E0</color>
 </resources>

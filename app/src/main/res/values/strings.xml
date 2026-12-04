@@ -51,4 +51,22 @@
 
     <string name="pick_date">Выбрать дату</string>
     <string name="pick_time">Выбрать время</string>
+
+    <string name="notifications_denied">Уведомления отключены — напоминания не будут показываться</string>
+    <string name="task_saved_with_reminder">Задача создана, напоминание запланировано</string>
+    <string name="task_updated_with_reminder">Изменения сохранены, напоминание обновлено</string>
+    <string name="form_time_hint">Время (чч:мм), пусто — без напоминания</string>
+    <string name="task_toggle_done">Отметить выполненной</string>
+
+    <string name="settings">Настройки</string>
+    <string name="settings_dark_theme">Тёмная тема</string>
+    <string name="settings_dark_theme_summary">Применяется сразу ко всем экранам и сохраняется между запусками</string>
+    <string name="settings_sort">Сортировка списка</string>
+    <string name="sort_by_date">По времени</string>
+    <string name="sort_by_title">По алфавиту</string>
+    <string name="sort_unfinished_first">Сначала невыполненные</string>
+
+    <string name="search_hint">Поиск задач по названию</string>
+    <string name="search_results">Результаты поиска: «%1$s»</string>
+    <string name="search_empty">По запросу «%1$s» ничего не найдено.\nПопробуйте изменить запрос.</string>
 </resources>

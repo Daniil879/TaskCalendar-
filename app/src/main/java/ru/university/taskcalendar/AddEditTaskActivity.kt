@@ -25,8 +25,10 @@ import ru.university.taskcalendar.util.isoToDisplayOrNull
 import ru.university.taskcalendar.util.parseDisplayDate
 import ru.university.taskcalendar.util.parseIsoDate
 import ru.university.taskcalendar.util.parseTimeOrNull
+import ru.university.taskcalendar.util.reminderDateTimeOrNull
 import ru.university.taskcalendar.util.toDisplay
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
@@ -36,8 +38,6 @@ class AddEditTaskActivity : AppCompatActivity() {
 
     private val taskId: Long by lazy { intent.getLongExtra(EXTRA_TASK_ID, NEW_TASK_ID) }
     private val isEditMode: Boolean get() = taskId != NEW_TASK_ID
-
-
     private val presetDateIso: String? by lazy { intent.getStringExtra(EXTRA_PRESET_DATE) }
 
     private lateinit var tilTitle: TextInputLayout
@@ -68,7 +68,6 @@ class AddEditTaskActivity : AppCompatActivity() {
         if (isEditMode) {
             viewModel.loadTask(taskId)
         } else if (savedInstanceState == null) {
-            // Создание из календаря: дата уже выбрана пользователем
             presetDateIso?.parseIsoDate()?.let { etDate.setText(it.toDisplay()) }
         }
 
@@ -79,7 +78,6 @@ class AddEditTaskActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
         outState.putBoolean(STATE_PREFILLED, prefillDone)
     }
-
 
     private fun bindViews() {
         tilTitle = findViewById(R.id.tilTitle)
@@ -94,13 +92,12 @@ class AddEditTaskActivity : AppCompatActivity() {
     }
 
     private fun setupToolbar() {
-        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
-        toolbar.setNavigationOnClickListener { finish() }
-        toolbar.setTitle(
+        findViewById<MaterialToolbar>(R.id.toolbar)
+            .setNavigationOnClickListener { finish() }
+        findViewById<MaterialToolbar>(R.id.toolbar).setTitle(
             if (isEditMode) R.string.screen_edit_task_title else R.string.screen_add_task_title
         )
     }
-
 
     private fun setupDateAndTimePickers() {
         etDate.setOnClickListener {
@@ -111,9 +108,7 @@ class AddEditTaskActivity : AppCompatActivity() {
                     etDate.setText(LocalDate.of(year, month + 1, day).toDisplay())
                     tilDate.error = null
                 },
-                base.year,
-                base.monthValue - 1,
-                base.dayOfMonth
+                base.year, base.monthValue - 1, base.dayOfMonth
             ).show()
         }
 
@@ -125,13 +120,10 @@ class AddEditTaskActivity : AppCompatActivity() {
                     etTime.setText(LocalTime.of(hour, minute).format(TIME_FORMAT))
                     tilTime.error = null
                 },
-                base.hour,
-                base.minute,
-                DateFormat.is24HourFormat(this)
+                base.hour, base.minute, DateFormat.is24HourFormat(this)
             ).show()
         }
     }
-
 
     private fun setupValidation() {
         etTitle.doAfterTextChanged { tilTitle.error = null }
@@ -143,8 +135,7 @@ class AddEditTaskActivity : AppCompatActivity() {
     private fun validate(): Boolean {
         var valid = true
 
-        val title = etTitle.text?.toString()?.trim().orEmpty()
-        if (title.isEmpty()) {
+        if (etTitle.text?.toString()?.trim().isNullOrEmpty()) {
             tilTitle.error = getString(R.string.error_title_required)
             valid = false
         } else {
@@ -182,7 +173,6 @@ class AddEditTaskActivity : AppCompatActivity() {
         return valid
     }
 
-
     private fun setupButtons() {
         if (isEditMode) {
             btnDelete.visibility = View.VISIBLE
@@ -196,10 +186,13 @@ class AddEditTaskActivity : AppCompatActivity() {
             val description = etDescription.text?.toString()?.trim().orEmpty()
             val dateDisplay = etDate.text?.toString()?.trim().orEmpty()
             val time = etTime.text?.toString()?.trim().orEmpty()
-
             val dateIso = dateDisplay.displayToIsoOrNull() ?: return@setOnClickListener
 
             btnSave.isEnabled = false
+
+
+            val willRemind = reminderDateTimeOrNull(dateIso, time)
+                ?.isAfter(LocalDateTime.now()) == true
 
             if (isEditMode) {
                 val existing = currentTask
@@ -215,13 +208,21 @@ class AddEditTaskActivity : AppCompatActivity() {
                         date = dateIso,
                         time = time
                     )
-                ) {
-                    Toast.makeText(this, R.string.task_updated, Toast.LENGTH_SHORT).show()
+                ) { scheduled ->
+                    Toast.makeText(
+                        this,
+                        if (scheduled) R.string.task_updated_with_reminder else R.string.task_updated,
+                        Toast.LENGTH_SHORT
+                    ).show()
                     finish()
                 }
             } else {
-                viewModel.addTask(title, description, dateIso, time) {
-                    Toast.makeText(this, R.string.task_saved, Toast.LENGTH_SHORT).show()
+                viewModel.addTask(title, description, dateIso, time) { scheduled ->
+                    Toast.makeText(
+                        this,
+                        if (scheduled) R.string.task_saved_with_reminder else R.string.task_saved,
+                        Toast.LENGTH_SHORT
+                    ).show()
                     finish()
                 }
             }
@@ -242,7 +243,6 @@ class AddEditTaskActivity : AppCompatActivity() {
             .setNegativeButton(R.string.cancel, null)
             .show()
     }
-
 
     private fun observeTask() {
         lifecycleScope.launch {
@@ -268,11 +268,9 @@ class AddEditTaskActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_TASK_ID = "extra_task_id"
         const val EXTRA_PRESET_DATE = "extra_preset_date"
-
         const val NEW_TASK_ID = -1L
 
         private const val STATE_PREFILLED = "state_prefilled"
-
         private val TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
     }
 }

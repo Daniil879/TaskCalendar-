@@ -1,9 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.TaskCalendar" parent="Theme.Material3.DayNight.NoActionBar">
 
+    <style name="Theme.TaskCalendar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/calendar_accent</item>
+        <item name="colorPrimaryVariant">@color/calendar_accent</item>
+        <item name="colorOnPrimary">@color/calendar_selected_text</item>
     </style>
 
-    <style name="Theme.TaskCalendar" parent="Base.Theme.TaskCalendar" />
     <style name="CalendarWeekday">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -11,6 +13,6 @@
         <item name="android:gravity">center</item>
         <item name="android:paddingVertical">6dp</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/calendar_other_month</item>
+        <item name="android:textColor">@color/calendar_weekday</item>
     </style>
 </resources>

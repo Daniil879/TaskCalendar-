@@ -33,3 +33,9 @@ fun String.isoToDisplayOrNull(): String? = parseIsoDate()?.toDisplay()
 
 fun String.parseTimeOrNull(): java.time.LocalTime? =
     runCatching { java.time.LocalTime.parse(this, TIME_FORMAT) }.getOrNull()
+
+fun reminderDateTimeOrNull(dateIso: String, time: String): java.time.LocalDateTime? {
+    val date = dateIso.parseIsoDate() ?: return null
+    val parsedTime = time.parseTimeOrNull() ?: return null
+    return java.time.LocalDateTime.of(date, parsedTime)
+}

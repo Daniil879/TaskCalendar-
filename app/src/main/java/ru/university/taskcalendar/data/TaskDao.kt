@@ -10,8 +10,6 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface TaskDao {
 
-    // ---------------------------------------------------------- Запись
-
     @Insert
     suspend fun insert(task: Task): Long
 
@@ -27,7 +25,6 @@ interface TaskDao {
     @Query("DELETE FROM tasks WHERE id = :id")
     suspend fun deleteById(id: Long)
 
-    // ---------------------------------------------------------- Чтение
 
     @Query("SELECT * FROM tasks ORDER BY date ASC, time ASC, id ASC")
     fun allTasks(): Flow<List<Task>>
@@ -35,16 +32,23 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE id = :id LIMIT 1")
     suspend fun getById(id: Long): Task?
 
+
     @Query("SELECT * FROM tasks WHERE date = :date ORDER BY time ASC, id ASC")
     fun observeTasksByDate(date: String): Flow<List<Task>>
+
+    @Query("SELECT * FROM tasks WHERE date = :date ORDER BY title COLLATE NOCASE ASC, id ASC")
+    fun observeTasksByDateByTitle(date: String): Flow<List<Task>>
+
+
+    @Query("SELECT * FROM tasks WHERE date = :date ORDER BY isDone ASC, time ASC, id ASC")
+    fun observeTasksByDateUnfinishedFirst(date: String): Flow<List<Task>>
 
     @Query("SELECT * FROM tasks WHERE date = :date ORDER BY time ASC, id ASC")
     suspend fun getTasksByDate(date: String): List<Task>
 
     @Query(
         "SELECT date, COUNT(*) AS count FROM tasks " +
-                "WHERE date BETWEEN :startDate AND :endDate " +
-                "GROUP BY date"
+                "WHERE date BETWEEN :startDate AND :endDate GROUP BY date"
     )
     fun observeDayCounts(startDate: String, endDate: String): Flow<List<DayTaskCount>>
 

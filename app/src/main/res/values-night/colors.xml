@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="stub_background">#2A2A33</color>
+
+    <color name="status_done_bg">#1E3D22</color>
+    <color name="status_done_text">#A5D6A7</color>
+    <color name="status_pending_bg">#4A3520</color>
+    <color name="status_pending_text">#FFCC80</color>
+    <color name="swipe_background">#CF6679</color>
+
+
+    <color name="calendar_day_text">#E6E1E5</color>
+    <color name="calendar_weekday">#A8A2AC</color>
+    <color name="calendar_other_month">#6E6A70</color>
+    <color name="divider">#3A3A40</color>
+</resources>
